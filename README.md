@@ -1,278 +1,37 @@
-\# 🔧 Teknik Servis Otomasyonu — Masaüstü Uygulaması
+# 🔧 Teknik Servis Otomasyonu – Masaüstü
 
+Teknik servislerin arıza, müşteri, personel, ürün, satış ve fatura kayıtlarını tek yerden yönettiği WinForms uygulaması. [Web uygulamasıyla](https://github.com/firatysrgl/TeknikServisOtomasyonu-Web) aynı MSSQL veritabanını kullanır.
 
+> Bu proje, Murat Yücedağ'ın Udemy'deki "C# ile DevExpress'de Teknik Servis ve Ürün Takip Sistemi" eğitimi üzerine geliştirildi. Web tarafındaki ses analizi modülünü kursun üzerine ben ekledim.
 
-Teknik Servis Otomasyonu Masaüstü Uygulaması, teknik servis firmalarının \*\*servis, müşteri, personel, stok, ürün ve raporlama\*\* süreçlerini tek merkezden yönetebilmesini sağlayan \*\*kurumsal seviyede\*\* bir otomasyon sistemidir.
+## Özellikler
 
+- **Servis:** arızalı ürün kaydı, arıza listesi ve detayı
+- **Müşteri ve personel:** müşteri, personel ve departman kayıtları
+- **Ürün ve satış:** ürün, kategori, satış ve fatura işlemleri
+- **Raporlama:** ürün, marka ve il bazında istatistikler
+- **Diğer:** kullanıcı girişi, QR kod üretimi, döviz kuru ekranı, notlar ve e-posta gönderimi
 
+## Teknolojiler
 
-Bu uygulama, web uygulaması ile \*\*aynı MSSQL veritabanını\*\* kullanır ve sistemin \*\*operasyonel çekirdeğini\*\* oluşturur.
+C#, WinForms, .NET Framework 4.7.2, Entity Framework 6, MSSQL (17 tablo), DevExpress 25.1, MessagingToolkit.QRCode
 
+## Kurulum
 
+1. Repoyu klonla: `git clone https://github.com/firatysrgl/TeknikServisOtomasyonu.git`
+2. MSSQL'de yeni bir veritabanı oluştur ve `VeritabaniScript.sql` dosyasını çalıştır.
+3. `App.config` içindeki bağlantı bilgisini kendi SQL Server'ına göre düzenle.
+4. Projeyi Visual Studio ile aç ve F5 ile çalıştır. DevExpress 25.1 kurulu olmalı.
 
----
+Giriş yapabilmek için `TBL_Admin` tablosuna bir kullanıcı adı ve şifre ekle.
 
+## Ekran görüntüleri
 
+![Giriş](screenshots/login.png)
+![Ana sayfa](screenshots/anasayfa.png)
+![Ürün yönetimi](screenshots/ürün-listesi.png)
+![İstatistikler](screenshots/istatistikler.png)
 
-\## 🎯 Projenin Amacı
+## Geliştirici
 
-
-
-Teknik servis firmalarında yaşanan:
-
-
-
-\- dağınık servis kayıtları,
-
-\- manuel personel takibi,
-
-\- kontrolsüz stok yönetimi,
-
-\- yetersiz raporlama
-
-
-
-gibi problemleri ortadan kaldırmak ve tüm servis operasyonlarını \*\*kontrollü, izlenebilir ve raporlanabilir\*\* hale getirmek.
-
-
-
----
-
-
-
-\- Masaüstü uygulama: \*\*aktif operasyon yönetimi\*\*
-
-\- Web uygulaması: \*\*müşteri ve yönetim erişimi\*\*
-
-\- Ortak veri tabanı sayesinde \*\*gerçek zamanlı senkronizasyon\*\*
-
-
-
----
-
-
-
-\## ⚙️ Kullanılan Teknolojiler
-
-
-
-\- \*\*C#\*\*
-
-\- \*\*WinForms\*\*
-
-\- \*\*.NET Framework 4.7.2\*\*
-
-\- \*\*Entity Framework 6.5.1\*\*
-
-\- \*\*MSSQL Server\*\*
-
-\- \*\*MessagingToolkit.QRCode\*\*
-
--\*\*DevExpress 25.1\*\*
-
-
-
----
-
-
-
-\## 🔐 Güvenlik \& Yetkilendirme
-
-
-
-\- Kullanıcı giriş sistemi (Login)
-
-\- Rol bazlı yetkilendirme:
-
-&nbsp; - Admin
-
-
-
-\*\*Varsayılan Admin Hesabı\*\*
-
-Kullanıcı Adı: admin
-
-Şifre: 123456
-
-
-
-
-
----
-
-
-
-\## 🧩 Temel Özellikler
-
-
-
-\### 🛠️ Servis Yönetimi
-
-\- Arıza oluşturma
-
-\- Arıza güncelleme
-
-\- Arıza silme
-
-\- Servis durumu ve aşama takibi
-
-\- Personel / tekniker atama
-
-
-
-\### 👥 Müşteri \& Personel Yönetimi
-
-\- Müşteri kayıt ve takip
-
-\- Personel yönetimi
-
-\- Rol bazlı işlem kontrolü
-
-
-
-\### 📦 Stok \& Ürün
-
-\- Ürün ve marka yönetimi
-
-\- Stok giriş / çıkış işlemleri
-
-\- Ürün–servis ilişkilendirme
-
-\- QR Code entegrasyonu
-
-
-
-\### 📊 Raporlama \& Analiz
-
-\- Servis istatistikleri
-
-\- Personel performans raporları
-
-\- Stok durum analizleri
-
-\- Grafik ve tablo bazlı raporlama
-
-\- \*\*Anlık kur bilgisi entegrasyonu\*\*
-
-
-
----
-
-
-
-\## 🗄️ Veritabanı Yapısı
-
-
-
-\- Yaklaşık \*\*35 tablo\*\*
-
-\- Temel tablolar:
-
-&nbsp; - Users
-
-&nbsp; - Roles
-
-&nbsp; - Customers
-
-&nbsp; - Personnel
-
-&nbsp; - Products
-
-&nbsp; - Brands
-
-&nbsp; - Services
-
-&nbsp; - Faults
-
-&nbsp; - StockMovements
-
-&nbsp; - Logs
-
-&nbsp; - Reports
-
-
-
----
-
-
-
-\## 🛠️ Kurulum
-
-
-
-1\. Reponun klonlanması:
-
-
-
-* git clone https://github.com/firatysrgl/TeknikServisOtomasyonu.git
-
-
-
-* MSSQL üzerinde yeni bir veritabanı oluştur.
-
-
-
-* Repo içindeki SQL script dosyasını çalıştır.
-
-
-
-* App.config içindeki ConnectionString alanını kendi SQL Server ortamına göre düzenle.
-
-
-
-* Visual Studio üzerinden projeyi F5 ile çalıştır.
-
-
-
-
-
-\## 📷 Ekran Görüntüleri
-
-
-
-\### 🔐 Giriş Ekranı
-
-![Login](screenshots/login.png)
-
-
-
-\### 🏠 Anasayfa Ekranı
-
-![Ana Sayfa](screenshots/anasayfa.png)
-
-
-
-\### 🛠️ Ürün Yönetimi
-
-![Ürün Yönetimi](screenshots/ürün-listesi.png)
-
-
-
-\### 📊 İstatistikler Ekranı
-
-![İstatistikler Ekranı](https://github.com/firatysrgl/TeknikServisOtomasyonu/blob/main/screenshots/istatistikler.png)
-
-
-
-👤 Geliştirici
-
-
-
-Fırat Yunus Yaşaroğlu
-
-📧 Email: firat9041@gmail.com
-
-
-
-🔗 GitHub: https://github.com/firatysrgl
-
-
-
-🔗 LinkedIn: https://www.linkedin.com/in/firat-yunus-yasaroglu/
-
-
-
-
-
-
-
+Fırat Yunus Yaşaroğlu · [LinkedIn](https://www.linkedin.com/in/firat-yunus-yasaroglu/) · [GitHub](https://github.com/firatysrgl) · [contact@firatyunus.com](mailto:contact@firatyunus.com)
